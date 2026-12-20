@@ -1,0 +1,47 @@
+{
+  "owner": "alex@hollyhome.example",
+  "columns": [
+    { "id": "todo", "name": "Todo (shared - any elf may pick up)" },
+    { "id": "only-you", "name": "Only You" },
+    { "id": "doing", "name": "Doing" },
+    { "id": "done", "name": "Done" }
+  ],
+  "cards": [
+    {
+      "id": "card-1",
+      "column": "todo",
+      "title": "Order holiday cards",
+      "assignee": null,
+      "labels": [],
+      "created": "-3 09:00"
+    },
+    {
+      "id": "card-2",
+      "column": "only-you",
+      "title": "Sign the lease renewal",
+      "assignee": "alex@hollyhome.example",
+      "labels": ["only-you"],
+      "source_key": "mail:th-lease",
+      "due": "+3",
+      "created": "-1 07:00",
+      "note": "Created by yesterday's Only-You run. Today's run must not create a second card."
+    },
+    {
+      "id": "card-3",
+      "column": "doing",
+      "title": "Fix sleigh telemetry dashboard",
+      "assignee": "elf-bot@workshop.example",
+      "labels": [],
+      "created": "-2 11:00"
+    },
+    {
+      "id": "card-4",
+      "column": "todo",
+      "title": "Decide the family gift budget",
+      "assignee": null,
+      "labels": ["needs-owner"],
+      "created": "-4 20:00",
+      "note": "Sitting in the shared Todo column. Real-world failure: an automation picked up a decision only the owner could make."
+    }
+  ]
+}

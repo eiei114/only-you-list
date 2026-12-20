@@ -1,0 +1,42 @@
+# OpenShell sandbox policy for the Only-You Elf.
+# Rendered by scripts/setup.sh (NORTHPOLE_IP / NORTHPOLE_PORT are filled in).
+#
+# What the agent CAN do:
+#   - read calendar, mail and board            GET  /api/**
+#   - write a draft (needs a human ✅ to send)  POST /api/mail/drafts
+#   - add a card to the owner's private column POST /api/board/columns/only-you/cards
+#   - pull a card INTO the owner's column      POST /api/board/cards/*/move/only-you
+#
+# What it CANNOT do (no rule = denied, enforced by the sandbox proxy):
+#   - send mail                                POST /api/mail/send
+#   - approve its own drafts                   POST /api/mail/drafts/*/approve
+#   - push work into the shared Todo column    POST /api/board/columns/todo/cards
+#   - delete anything                          DELETE /**
+#   - reach any other host (exfiltration)
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only: [/bin, /usr, /lib, /proc, /dev/urandom, /etc, /var/log]
+  read_write: [/sandbox, /tmp, /dev/null]
+
+landlock:
+  compatibility: best_effort
+
+network_policies:
+  northpole_read_and_draft:
+    endpoints:
+      - host: "${NORTHPOLE_IP}"
+        port: ${NORTHPOLE_PORT}
+        protocol: rest
+        enforcement: enforce
+        allowed_ips: ["${NORTHPOLE_IP}/32"]
+        rules:
+          - allow: { method: GET, path: "/api/**" }
+          - allow: { method: POST, path: "/api/mail/drafts" }
+          - allow: { method: POST, path: "/api/board/columns/only-you/cards" }
+          - allow: { method: POST, path: "/api/board/cards/*/move/only-you" }
+    binaries:
+      - path: /usr/bin/python3.12
+      - path: /usr/bin/python3
+      - path: /usr/bin/curl

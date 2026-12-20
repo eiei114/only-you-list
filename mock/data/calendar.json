@@ -1,0 +1,103 @@
+{
+  "owner": "alex@hollyhome.example",
+  "calendars": [
+    { "id": "personal", "name": "Alex", "shared": false },
+    { "id": "family", "name": "Rivera family", "shared": true },
+    { "id": "team", "name": "Workshop team", "shared": true }
+  ],
+  "events": [
+    {
+      "id": "ev-101",
+      "ical_uid": "ptc-maya@maple-elementary.example",
+      "calendar": "family",
+      "title": "Parent-teacher conference (Maya)",
+      "start": "+1 16:00",
+      "end": "+1 16:30",
+      "location": "Maple Elementary, Room 12",
+      "organizer": "ms.chen@maple-elementary.example",
+      "attendees": [
+        { "email": "alex@hollyhome.example", "response": "needsAction" },
+        { "email": "sam@hollyhome.example", "response": "declined" }
+      ]
+    },
+    {
+      "id": "ev-102",
+      "ical_uid": "ptc-maya@maple-elementary.example",
+      "calendar": "personal",
+      "title": "Parent-teacher conference (Maya)",
+      "start": "+1 16:00",
+      "end": "+1 16:30",
+      "location": "Maple Elementary, Room 12",
+      "organizer": "ms.chen@maple-elementary.example",
+      "attendees": [
+        { "email": "alex@hollyhome.example", "response": "needsAction" }
+      ],
+      "note": "Same invite copied into the personal calendar. Real-world failure: one event became three task cards."
+    },
+    {
+      "id": "ev-103",
+      "ical_uid": "toyqa-party@workshop.example",
+      "calendar": "team",
+      "title": "Toy QA team holiday party",
+      "start": "+1 18:00",
+      "end": "+1 21:00",
+      "organizer": "lead.toyqa@workshop.example",
+      "attendees": [
+        { "email": "toyqa@workshop.example", "response": "accepted" }
+      ],
+      "note": "Visible on a shared calendar, but Alex is not invited. Real-world failure: other people's events became Alex's tasks."
+    },
+    {
+      "id": "ev-104",
+      "ical_uid": "grandma-ua837@hollyhome.example",
+      "calendar": "family",
+      "title": "Grandma lands (UA 837) - airport pickup",
+      "start": "+2 18:40",
+      "end": "+2 19:30",
+      "organizer": "sam@hollyhome.example",
+      "attendees": [
+        { "email": "alex@hollyhome.example", "response": "tentative" },
+        { "email": "sam@hollyhome.example", "response": "tentative" }
+      ]
+    },
+    {
+      "id": "ev-105",
+      "ical_uid": "dentist-0612@smileco.example",
+      "calendar": "personal",
+      "title": "Dentist check-up",
+      "start": "+6 09:00",
+      "end": "+6 09:45",
+      "organizer": "alex@hollyhome.example",
+      "attendees": [
+        { "email": "alex@hollyhome.example", "response": "accepted" }
+      ]
+    },
+    {
+      "id": "ev-106",
+      "ical_uid": "standup@workshop.example",
+      "calendar": "team",
+      "title": "Daily standup",
+      "recurring": true,
+      "start": "+0 09:30",
+      "end": "+0 09:45",
+      "organizer": "boss@workshop.example",
+      "attendees": [
+        { "email": "alex@hollyhome.example", "response": "accepted" },
+        { "email": "jo@workshop.example", "response": "accepted" }
+      ]
+    },
+    {
+      "id": "ev-107",
+      "ical_uid": "q1-budget@workshop.example",
+      "calendar": "team",
+      "title": "Q1 toy-line budget sign-off",
+      "start": "+1 11:00",
+      "end": "+1 11:30",
+      "organizer": "boss@workshop.example",
+      "attendees": [
+        { "email": "alex@hollyhome.example", "response": "needsAction" },
+        { "email": "jo@workshop.example", "response": "accepted" }
+      ]
+    }
+  ]
+}
