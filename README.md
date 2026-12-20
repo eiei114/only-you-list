@@ -24,10 +24,11 @@ Tomorrow - prep today
 
 ## Why
 
-Agents that triage for you fail in boring ways. We hit all three while building this:
+Agents that triage for you fail in boring ways. I hit all three while running OpenClaw as
+my own task manager for a month:
 
-- One calendar event arrived three ways (invite, copy, email) and became three cards.
-- Items from a shared team calendar showed up as mine.
+- One calendar event became two or three cards.
+- Items from a shared calendar showed up as mine.
 - A task only I could do went into the shared Todo column, and another agent picked it up.
 
 So the work is split. A small script (`oyl.py collect`) does the bookkeeping that a model
