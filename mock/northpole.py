@@ -311,7 +311,7 @@ h1{{margin:0 0 4px}} h2{{margin:24px 0 8px;color:#f6c453}} .muted{{color:#9fb3a8
 .card,.draft{{background:#20372a;border-radius:6px;padding:8px;margin:6px 0}}
 .draft.sent{{border-left:4px solid #4caf50}} .draft.discarded{{opacity:.5}}
 .draft.awaiting_approval{{border-left:4px solid #f6c453}}
-pre{{white-space:pre-wrap;font-size:13px}} button{{font-size:14px;margin-right:6px}}
+pre{{white-space:pre-wrap;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace}} button{{font-size:14px;margin-right:6px}}
 </style></head><body>
 <h1>🎄 North Pole mock services</h1><div class='muted'>Fictional data · today is {esc(w.today.isoformat())} · owner {esc(w.mail['owner'])}</div>
 <h2>Task board</h2><div class='board'>{board_html}</div>
